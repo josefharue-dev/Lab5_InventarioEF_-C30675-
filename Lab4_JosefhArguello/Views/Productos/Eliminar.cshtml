@@ -1,0 +1,19 @@
+﻿@model Lab4_JosefhArguello.Models.Producto
+
+<h2>Eliminar Producto</h2>
+
+<h3>¿Está seguro que desea eliminar este producto?</h3>
+
+<div>
+    <p><strong>Id:</strong> @Model.Id</p>
+    <p><strong>Nombre:</strong> @Model.Nombre</p>
+    <p><strong>Precio:</strong> @Model.Precio</p>
+    <p><strong>Categoría:</strong> @Model.Categoria</p>
+</div>
+
+<form asp-action="Eliminar" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

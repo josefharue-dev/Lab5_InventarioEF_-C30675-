@@ -1,0 +1,46 @@
+﻿@model List<Lab4_JosefhArguello.Models.Producto>
+
+<h2>Lista de Productos</h2>
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">Nuevo Producto</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>No hay productos registrados.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Fecha Ingreso</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Nombre</td>
+                    <td>@item.Precio.ToString("C")</td>
+                    <td>@item.Categoria</td>
+                    <td>@item.FechaIngreso.ToShortDateString()</td>
+                    <td>@(item.Activo ? "Activo" : "Inactivo")</td>
+                    <td>
+                        <a asp-action="Detalles" asp-route-id="@item.Id">Ver</a> |
+                        <a asp-action="Editar" asp-route-id="@item.Id">Editar</a> |
+                        <a asp-action="Eliminar" asp-route-id="@item.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

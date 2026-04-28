@@ -1,0 +1,16 @@
+﻿@model Lab4_JosefhArguello.Models.Producto
+
+<h2>Detalles del Producto</h2>
+
+<div>
+    <p><strong>Id:</strong> @Model.Id</p>
+    <p><strong>Nombre:</strong> @Model.Nombre</p>
+    <p><strong>Precio:</strong> @Model.Precio.ToString("C")</p>
+    <p><strong>Categoría:</strong> @Model.Categoria</p>
+    <p><strong>Fecha de Ingreso:</strong> @Model.FechaIngreso.ToShortDateString()</p>
+    <p><strong>Estado:</strong> @(Model.Activo ? "Activo" : "Inactivo")</p>
+</div>
+
+<br />
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>
